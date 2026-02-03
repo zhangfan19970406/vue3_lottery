@@ -1,119 +1,121 @@
 <template>
-  <div class="empty"></div>
+    <div class="empty"></div>
 </template>
 
 <style lang="scss" scoped>
 </style>
 
-<script lang="js">
+<script>
 // https://github.com/moshang-xc/lottery
-import { Component, Vue } from "vue-property-decorator";
+export default {
+    name: "LotteryMusic",
 
-@Component({
-  components: {}
-})
-export default class LotteryMusic extends Vue {
-  init() {
-    this.initElement();
-    this.initStarfield();
-  }
-  initStarfield() {
-    const canvas = document.getElementById("canvas");
-    const c = canvas.getContext("2d");
+    mounted() {
+        this.init();
+    },
 
-    const numStars = 1000;
-    const radius = 1;
-    const focalLength = canvas.width;
+    methods: {
+        init() {
+            this.initElement();
+            this.initStarfield();
+        },
 
-    let centerX, centerY;
+        initStarfield() {
+            const canvas = document.getElementById("canvas");
+            const c = canvas.getContext("2d");
 
-    let stars = [], star;
-    let i;
+            const numStars = 1000;
+            const radius = 1;
+            const focalLength = canvas.width;
 
-    const animate = true;
+            let centerX, centerY;
+            let stars = [];
+            let star;
+            let i;
 
-    initializeStars();
+            const animate = true;
 
-    function executeFrame(){
-      if(animate)
-        requestAnimationFrame(executeFrame);
-      moveStars();
-      drawStars();
-    }
+            initializeStars();
+            executeFrame();
 
-    function initializeStars(){
-      centerX = canvas.width / 2;
-      centerY = canvas.height / 2;
+            function executeFrame() {
+                if (animate) requestAnimationFrame(executeFrame);
+                moveStars();
+                drawStars();
+            }
 
-      stars = [];
-      for(i = 0; i < numStars; i++){
-        star = {
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          z: Math.random() * canvas.width
-        };
-        stars.push(star);
-      }
-    }
+            function initializeStars() {
+                centerX = canvas.width / 2;
+                centerY = canvas.height / 2;
 
-    function moveStars(){
-      for(i = 0; i < numStars; i++){
-        star = stars[i];
-        star.z--;
+                stars = [];
+                for (i = 0; i < numStars; i++) {
+                    star = {
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        z: Math.random() * canvas.width,
+                    };
+                    stars.push(star);
+                }
+            }
 
-        if(star.z <= 0){
-          star.z = canvas.width;
-        }
-      }
-    }
+            function moveStars() {
+                for (i = 0; i < numStars; i++) {
+                    star = stars[i];
+                    star.z--;
 
-    function drawStars(){
-      let pixelX, pixelY, pixelRadius;
+                    if (star.z <= 0) {
+                        star.z = canvas.width;
+                    }
+                }
+            }
 
-      // Resize to the screen
-      if(canvas.width != window.innerWidth || canvas.width != window.innerWidth){
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        initializeStars();
-      }
+            function drawStars() {
+                let pixelX, pixelY, pixelRadius;
 
-      // c.fillStyle = "black";
-      c.fillStyle = "rgba(0,10,20,1)";
-      c.fillRect(0,0, canvas.width, canvas.height);
-      // c.fillStyle = "white";
-      c.fillStyle = "rgba(209, 255, 255, " + radius + ")";
-      for(i = 0; i < numStars; i++){
-        star = stars[i];
+                // Resize
+                if (
+                    canvas.width !== window.innerWidth ||
+                    canvas.height !== window.innerHeight
+                ) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                    initializeStars();
+                }
 
-        pixelX = (star.x - centerX) * (focalLength / star.z);
-        pixelX += centerX;
-        pixelY = (star.y - centerY) * (focalLength / star.z);
-        pixelY += centerY;
-        pixelRadius = radius * (focalLength / star.z);
+                c.fillStyle = "rgba(0,10,20,1)";
+                c.fillRect(0, 0, canvas.width, canvas.height);
 
-        c.beginPath();
-        c.arc(pixelX, pixelY, pixelRadius, 0, 2 * Math.PI);
-        c.fill();
-        // c.fillStyle = "rgba(209, 255, 255, " + star.o + ")";
-      }
-    }
+                c.fillStyle = "rgba(209, 255, 255, " + radius + ")";
+                for (i = 0; i < numStars; i++) {
+                    star = stars[i];
 
-    // Draw the first frame to start animation
-    executeFrame();
-  }
-  initElement() {
-    const canvasBox = document.createElement('div');
-    canvasBox.style.position = 'fixed';
-    canvasBox.style.top = 0;
-    canvasBox.style.left = 0;
-    canvasBox.style.zIndex = -1;
-    const canvas = document.createElement('canvas');
-    canvas.id = 'canvas';
-    canvasBox.appendChild(canvas);
-    document.body.appendChild(canvasBox);
-  }
-  mounted () {
-    this.init();
-  }
-}
+                    pixelX =
+                        (star.x - centerX) * (focalLength / star.z) + centerX;
+                    pixelY =
+                        (star.y - centerY) * (focalLength / star.z) + centerY;
+                    pixelRadius = radius * (focalLength / star.z);
+
+                    c.beginPath();
+                    c.arc(pixelX, pixelY, pixelRadius, 0, 2 * Math.PI);
+                    c.fill();
+                }
+            }
+        },
+
+        initElement() {
+            const canvasBox = document.createElement("div");
+            canvasBox.style.position = "fixed";
+            canvasBox.style.top = 0;
+            canvasBox.style.left = 0;
+            canvasBox.style.zIndex = -1;
+
+            const canvas = document.createElement("canvas");
+            canvas.id = "canvas";
+
+            canvasBox.appendChild(canvas);
+            document.body.appendChild(canvasBox);
+        },
+    },
+};
 </script>

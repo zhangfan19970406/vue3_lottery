@@ -45,7 +45,7 @@ const lotteryConfig = {
       round: 0
     }
   ], // 奖品列表
-  headerTitle: '【GitHub】2077年终大抽奖',
+  headerTitle: '【xx公司 2026年会大抽奖】',
   currentPrize: null, // 当前抽奖的奖品
   colCount, rowCount, // table模式下行列数
   cardList, // 所有卡片的数据

@@ -1,37 +1,40 @@
 <template>
-  <div class="lottery-3d-wrap">
-    <div id="container"></div>
-  </div>
+    <div class="lottery-3d-wrap">
+        <div id="container"></div>
+    </div>
 </template>
 
 <style lang="scss" scoped>
 .lottery-3d-wrap {
-  height: 100%;
-  width: 100%;
+    height: 100%;
+    width: 100%;
 }
 #container {
-  height: 100%;
-  width: 100%;
+    height: 100%;
+    width: 100%;
 }
 </style>
 
 <script>
 // https://threejs.org/examples/css3d_periodictable.html
-import { Component, Vue } from "vue-property-decorator";
-import './origin-main.css';
-import './origin-periodictable.css';
-import './lottery-custom.css';
+import "./origin-main.css";
+import "./origin-periodictable.css";
+import "./lottery-custom.css";
 import { init, animate, transform } from "./3d.js";
 
-@Component({
-  components: {}
-})
-export default class Lottery3D extends Vue {
-  async mounted () {
-    init();
-    animate();
-    await transform( 'table', 1000 ); // sphere
-    this.$bus.$emit('lottery-3d-init');
-  }
-}
+export default {
+    name: "Lottery3D",
+
+    mounted() {
+        // 初始化 three.js 场景
+        init();
+        animate();
+
+        // 变换动画
+        transform("table", 1000).then(() => {
+            // 通过事件总线通知初始化完成
+            this.$bus && this.$bus.$emit("lottery-3d-init");
+        });
+    },
+};
 </script>
